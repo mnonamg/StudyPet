@@ -1,5 +1,5 @@
 /* ===== WARNA & TEMA ===== */
-:root{--bg:#0d1030;--card:#1a1f4a;--ink:#eef0ff;--mute:#9aa2d6;--line:#2b3270;--brand:#7c8bff;--brand2:#262c66;--phone:#12163b}
+:root{--bg:#0d1030;--card:#1a1f4a;--ink:#eef0ff;--mute:#9aa2d6;--line:#2b3270;--brand:#7c8bff;--brand2:#262c66;--phone:#12163b;--ok:#12a36b}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1030;--card:#1a1f4a;--ink:#eef0ff;--mute:#9aa2d6;--line:#2b3270;--brand:#7c8bff;--brand2:#262c66;--phone:#12163b}}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:16px 10px;padding-top:max(16px,env(safe-area-inset-top))}
@@ -57,17 +57,34 @@ nav button span{display:block;font-size:20px}nav button.on{color:var(--brand)}
 .tm .big{font-size:76px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px}
 .tm .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
-/* pet */
-.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 10px 14px;text-align:center}
-.pet{position:relative;display:inline-block;font-size:92px;line-height:1.1}
-.pet.sad{filter:grayscale(.6)}.pet.bob{animation:bob 2.4s ease-in-out infinite}
-.gear{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:44px}
-.gear.glasses{top:30px;font-size:46px}.gear.bow{top:-4px;left:78%;font-size:34px}
-@keyframes bob{50%{transform:translateY(-6px)}}
+/* ===== PET (realistic cute SVG) ===== */
+.pet-stage{background:linear-gradient(180deg,#2a2f6a 0%,#1a1f4a 100%);border:1px solid var(--line);border-radius:22px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden}
+.pet-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.08),transparent 60%);pointer-events:none}
+.pet-room{position:relative;display:inline-block;width:min(260px,78vw);margin:4px auto 0}
+.pet-scene{width:100%;border-radius:22px;overflow:hidden;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));transform-origin:50% 85%}
+.pet-scene svg{display:block;width:100%;height:auto}
+.pet-scene.happy{animation:petBob 3.2s ease-in-out infinite}
+.pet-scene.sad{filter:drop-shadow(0 8px 14px rgba(0,0,0,.28)) saturate(.45) brightness(.95);animation:petSad 2.8s ease-in-out infinite}
+.pet-worn{position:absolute;left:50%;transform:translateX(-50%);font-size:44px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
+.pet-worn-hat{top:-6px;font-size:50px}
+.pet-worn-crown{top:-10px;font-size:48px}
+.pet-worn-glasses{top:36%;font-size:46px}
+.pet-worn-bow{top:8%;left:72%;font-size:34px}
+.pet-name{font-weight:800;font-size:16px;margin-top:10px;color:var(--ink)}
+@keyframes petBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.01)}}
+@keyframes petSad{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+
+/* pet picker */
+.pet-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pet-pick{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink);transition:transform .12s,border-color .12s}
+.pet-pick:hover{transform:translateY(-2px)}
+.pet-pick.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(124,139,255,.25);background:#202767}
+.pet-ava{width:100%;max-width:110px;margin:0 auto;border-radius:14px;overflow:hidden}
+.pet-ava svg{display:block;width:100%;height:auto}
+
 .shop{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shop .card{margin:0;text-align:center}.shop .e{font-size:30px}
 .pop{position:fixed;left:50%;top:16%;transform:translateX(-50%);background:var(--ink);color:var(--phone);padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;z-index:9;max-width:90vw;text-align:center}
-@media (prefers-reduced-motion:reduce){.pet.bob{animation:none}}
-
+@media (prefers-reduced-motion:reduce){.pet-scene.happy,.pet-scene.sad{animation:none}}
 
 /* ===== LANDING / SPLASH SCREEN ===== */
 .splash{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:90px 24px 70px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#262c7a 0%,#161a4a 48%,#0e1130 100%)}
