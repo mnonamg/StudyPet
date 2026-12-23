@@ -4,7 +4,14 @@ var CFG={
   sessionMin:25, minXpSec:600, speed:1, weights:[3,2,1], reviewDays:3,
   colors:["#e5484d","#3b82f6","#12a36b","#a855f7","#f08a1c","#0891b2","#db2777","#65a30d"],
   topicCount:{r:4,m:5}, stages:["🥚","🐣","🐱","🦁"], stageAtLevel:[1,2,4,7],
-  fedLossPerHour:3, joyLossPerHour:2, sessionJoy:25
+  fedLossPerHour:3, joyLossPerHour:2, sessionJoy:25,
+  pets:[
+    {id:"cat", n:"Kucing", nEn:"Cat"},
+    {id:"dog", n:"Anjing", nEn:"Dog"},
+    {id:"rabbit", n:"Arnab", nEn:"Rabbit"},
+    {id:"hamster", n:"Hamster", nEn:"Hamster"},
+    {id:"panda", n:"Panda", nEn:"Panda"}
+  ]
 };
 
 /* ============ KAMUS DWI-BAHASA (PROFESIONAL) ============ */
@@ -36,15 +43,17 @@ var TXT={
     sb_t:"Subjek Pilihan Anda", sb_s:"Sila pilih subjek anda. Jika tiada dalam senarai, anda boleh menambahnya di bawah.", sb_p:"Tambah subjek lain", add:"Tambah",
     lv_t:"Tahap Penguasaan & Sasaran", lv_s:"Subjek yang memerlukan lebih perhatian akan diberikan slot ulangkaji yang lebih.", lw:"Lemah", la:"Sederhana", ls:"Kuat", hr_q:"Berapakah sasaran tempoh ulangkaji harian anda?", hr:"jam",
     ex_t:"Tarikh Peperiksaan", dt:"Tarikh", dt_s:"Tarikh ini adalah anggaran. Sila rujuk takwim rasmi sekolah anda.",
+    pet_t:"Pilih Haiwan Peliharaan Anda", pet_s:"Pilih teman belajar anda. Ia akan menemani anda sepanjang perjalanan ulangkaji.",
     bk:"Kembali", nx:"Seterusnya", gn:"Jana Jadual",
-    e_n:"Sila masukkan nama dan pilih peringkat pendidikan anda.", e_l:"Sila pilih tahun atau tingkatan anda.", e_s:"Sila pilih sekurang-kurangnya satu subjek.", e_x:"Sila tetapkan tarikh peperiksaan anda.", d_gn:"Selesai! Jadual pembelajaran anda sedia untuk digunakan 🎉",
+    e_n:"Sila masukkan nama dan pilih peringkat pendidikan anda.", e_l:"Sila pilih tahun atau tingkatan anda.", e_s:"Sila pilih sekurang-kurangnya satu subjek.", e_x:"Sila tetapkan tarikh peperiksaan anda.", e_pet:"Sila pilih haiwan peliharaan anda.", d_gn:"Selesai! Jadual pembelajaran anda sedia untuk digunakan 🎉",
     dl:"hari ke", td:"Hari ini:", dn:"selesai",
     md:"Tahniah, {n}! Semua tugasan hari ini telah selesai. Sila berehat. 🎉", ms:"Tekan 'Mula' pada tugasan pilihan anda. Selepas pemasa tamat, tentukan tahap kefahaman anda bagi topik tersebut.",
     ts:"Tugasan Hari Ini", rev:"Ulangkaji: ", min:"minit", dc:"Selesai ✓", st:"Mula ▶", tk:"Tandakan Selesai Tanpa Pemasa (+5 XP)",
     ws:"Agihan jadual mingguan. Subjek yang lemah akan menerima keutamaan masa yang lebih.", rd:"Hari Rehat 😴",
-    lvl:"Tahap", msad:"Haiwan peliharaan anda lapar 🥺 Sila beri makanan.", mbor:"Haiwan peliharaan anda bosan 😴 Mari mulakan sesi ulangkaji.", mhap:"Ceria 😄",
+    lvl:"Tahap", msad:"Haiwan peliharaan anda lapar 🥺 Sila beri makanan.", mbor:"Haiwan peliharaan anda bosan 😴 Mari mulakan sesi ulangkaji.", mhap:"Ceria dan sihat 😄 Teruskan belajar!",
     ful:"Tahap Kekenyangan", joy:"Tahap Kegembiraan", fd:"Beri Makanan", gr:"Aksesori", wr:"Pakai", uwr:"Tanggalkan",
     pm:"Haiwan peliharaan anda tidak akan mati, tetapi ia akan berasa lapar dan bosan jika diabaikan. Lakukan sesi ulangkaji untuk menceriakannya semula.",
+    ch_pet:"Tukar Haiwan",
     str:"rentetan (streak)", wk:"jam minggu ini", sh:"Senarai Subjek (Tekan untuk lihat topik)", mns:"minit telah dipelajari",
     at:"Tambah topik baharu", a14:"Aktiviti 14 Hari Terkini", br:"Tetapan Semula Profil",
     aq:"Sesi tamat ({m} minit). Adakah anda telah menguasai topik ini?", as:"Jawapan anda akan menentukan status topik ini dan kekerapannya muncul di dalam jadual.", anx:"Sesi kurang daripada 10 minit tidak melayakkan anda menerima XP.",
@@ -63,15 +72,17 @@ var TXT={
     sb_t:"Select Your Subjects", sb_s:"Tap to select. If your subject is not listed, please add it below.", sb_p:"Add a custom subject", add:"Add",
     lv_t:"Proficiency & Commitment", lv_s:"Subjects marked as 'Needs Work' will be prioritized in your schedule.", lw:"Needs Work", la:"Average", ls:"Excellent", hr_q:"What is your daily study goal?", hr:"hours",
     ex_t:"Target Examination", dt:"Target Date", dt_s:"This is an estimated date. Please verify with your school's official academic calendar.",
+    pet_t:"Choose Your Study Pet", pet_s:"Pick a companion to join you on your study journey. Take good care of it!",
     bk:"Back", nx:"Next", gn:"Generate Schedule",
-    e_n:"Please provide your name and select an education level.", e_l:"Please select your current academic year or form.", e_s:"Please select at least one subject to proceed.", e_x:"Please set your target examination date.", d_gn:"Success! Your personalized study schedule is ready 🎉",
+    e_n:"Please provide your name and select an education level.", e_l:"Please select your current academic year or form.", e_s:"Please select at least one subject to proceed.", e_x:"Please set your target examination date.", e_pet:"Please choose a pet companion.", d_gn:"Success! Your personalized study schedule is ready 🎉",
     dl:"days until", td:"Today:", dn:"completed",
     md:"Outstanding work, {n}! All daily tasks are complete. Enjoy your rest. 🎉", ms:"Select 'Start' to begin a focus session. Once completed, you will be prompted to evaluate your understanding.",
     ts:"Today's Tasks", rev:"Review: ", min:"mins", dc:"Completed ✓", st:"Start ▶", tk:"Mark as Done (No Timer, +5 XP)",
     ws:"Weekly distribution. Priority is given to subjects requiring improvement.", rd:"Rest Day 😴",
-    lvl:"Level", msad:"Your pet is hungry 🥺 Treat it to some food.", mbor:"Your pet is bored 😴 Let's start a quick study session.", mhap:"Joyful 😄",
+    lvl:"Level", msad:"Your pet is hungry 🥺 Treat it to some food.", mbor:"Your pet is bored 😴 Let's start a quick study session.", mhap:"Happy and healthy 😄 Keep up the great work!",
     ful:"Fullness Level", joy:"Happiness Level", fd:"Pantry", gr:"Accessories", wr:"Equip", uwr:"Unequip",
     pm:"Your pet is immortal, but it requires your study sessions to stay fed and happy. Keep learning to maintain its mood!",
+    ch_pet:"Change Pet",
     str:"day streak", wk:"hours this week", sh:"Your Subjects (Tap to expand topics)", mns:"minutes studied",
     at:"Add a new topic", a14:"Recent 14-Day Activity", br:"Reset Profile",
     aq:"Session complete ({m} minutes). Have you mastered this topic?", as:"Your assessment helps the system optimize your future review schedule.", anx:"Sessions under 10 minutes do not qualify for XP rewards.",
@@ -94,9 +105,9 @@ function pop(t){var p=document.createElement("div");p.className="pop";p.textCont
 function tt(k){return TXT[ui.lang][k]}
 function ld(k){return langData[ui.lang][k]}
 
-var S=null,ui={tab:"home",lang:"ms",ob:{st:-1,name:"",type:"",lvl:0,subs:[],hrs:2,ex:"",date:"",pre:0,photo:""},tm:null,open:null},iv=null;
+var S=null,ui={tab:"home",lang:"ms",ob:{st:-1,name:"",type:"",lvl:0,subs:[],hrs:2,ex:"",date:"",pre:0,photo:"",pet:"cat"},tm:null,open:null,pickPet:false},iv=null;
 function save(){try{localStorage.setItem(CFG.key,JSON.stringify(S))}catch{/* ignore */}}
-function load(){try{ui.lang=localStorage.getItem(CFG.key+"_lang")||"ms"}catch{/* ignore */}try{S=JSON.parse(localStorage.getItem(CFG.key))}catch{S=null}if(S&&!S.subs)S=null}
+function load(){try{ui.lang=localStorage.getItem(CFG.key+"_lang")||"ms"}catch{/* ignore */}try{S=JSON.parse(localStorage.getItem(CFG.key))}catch{S=null}if(S&&!S.subs)S=null; if(S && S.pet && !S.pet.id) S.pet.id="cat";}
 function lvl(){return 1+Math.floor(S.totalXp/100)}
 function addXp(n){S.xp+=n;S.totalXp+=n}
 function sub(k){return S.subs.filter(function(s){return s.k==k})[0]}
@@ -129,8 +140,93 @@ clearInterval(iv);ui.tm=null;save();render();pop(ok?tt('px').replace('{x}',xp):t
 
 /* ============ PET ============ */
 function petTick(){var p=S.pet,h=Math.min(48,(Date.now()-p.t)/36e5);p.fed=Math.max(0,p.fed-h*CFG.fedLossPerHour);p.joy=Math.max(0,p.joy-h*CFG.joyLossPerHour);p.t=Date.now()}
-function stageEmo(){var s=0;CFG.stageAtLevel.forEach(function(v,i){if(lvl()>=v)s=i});return CFG.stages[s]}
+function petId(){return (S&&S.pet&&S.pet.id)||ui.ob.pet||"cat"}
+function petName(id){var p=CFG.pets.filter(function(x){return x.id==id})[0];return p?(ui.lang=="en"?p.nEn:p.n):id}
 function mood(){var p=S.pet;return p.fed<25?tt('msad'):p.joy<25?tt('mbor'):tt('mhap')}
+function petMoodClass(){var p=S.pet;return (p.fed<25||p.joy<25)?"sad":"happy"}
+
+/* SVG "realistic/cute" pet illustrations (original, inline) */
+function petSVG(id,moodClass){
+  var sad=moodClass=="sad";
+  var mouthSad='<path d="M93 122 Q100 116 107 122" fill="none" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round"/>';
+  var mouthHappy='<path d="M92 118 Q100 126 108 118" fill="none" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round"/>';
+  var mouth=sad?mouthSad:mouthHappy;
+  var eyesSad='<g fill="#3b2f2a"><ellipse cx="86" cy="104" rx="4.2" ry="3.2"/><ellipse cx="114" cy="104" rx="4.2" ry="3.2"/></g><path d="M79 96 Q86 92 93 96" stroke="#5b4636" stroke-width="1.6" fill="none"/><path d="M107 96 Q114 92 121 96" stroke="#5b4636" stroke-width="1.6" fill="none"/>';
+  var eyesHappy='<g fill="#2f2a28"><circle cx="86" cy="104" r="4.5"/><circle cx="114" cy="104" r="4.5"/><circle cx="88" cy="102" r="1.6" fill="#fff"/><circle cx="116" cy="102" r="1.6" fill="#fff"/></g>';
+  var eyes=sad?eyesSad:eyesHappy;
+  var blush=sad?'':'<g fill="#f3a7b5" opacity=".55"><ellipse cx="74" cy="114" rx="6" ry="4"/><ellipse cx="126" cy="114" rx="6" ry="4"/></g>';
+  var sparkle=sad?'':'<g fill="#fff" opacity=".9"><circle cx="150" cy="52" r="2.5"/><circle cx="160" cy="64" r="1.6"/><circle cx="42" cy="60" r="1.8"/></g>';
+  var common='<defs><radialGradient id="bgG" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#fff7ed"/><stop offset="100%" stop-color="#ead9c8"/></radialGradient><linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f3e8db"/><stop offset="100%" stop-color="#d8c7b6"/></linearGradient><filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter></defs><rect x="0" y="0" width="200" height="200" rx="28" fill="url(#bgG)"/><ellipse cx="100" cy="158" rx="62" ry="16" fill="url(#floor)"/><ellipse cx="100" cy="164" rx="54" ry="10" fill="#000" opacity=".08"/>'+sparkle;
+  var bodyBase=function(fill,belly,earFill,earInner,nose,extra){
+    return common+
+      '<g filter="url(#sh)">'+
+      '<g fill="'+earFill+'"><path d="M60 70 L48 40 L78 58 Z"/><path d="M140 70 L152 40 L122 58 Z"/></g>'+
+      '<g fill="'+earInner+'"><path d="M60 68 L54 48 L74 60 Z"/><path d="M140 68 L146 48 L126 60 Z"/></g>'+
+      '<ellipse cx="100" cy="118" rx="52" ry="46" fill="'+fill+'"/>'+
+      '<ellipse cx="100" cy="132" rx="36" ry="32" fill="'+belly+'"/>'+
+      '<circle cx="100" cy="98" r="40" fill="'+fill+'"/>'+
+      '<ellipse cx="100" cy="112" rx="26" ry="20" fill="'+belly+'"/>'+
+      extra+
+      eyes+blush+
+      '<path d="M96 112 Q100 116 104 112 Q100 110 96 112 Z" fill="'+nose+'"/>'+
+      mouth+
+      '<g stroke="#7a6658" stroke-width="1.2" fill="none" opacity=".7"><path d="M72 112 H90"/><path d="M72 118 H90"/><path d="M110 112 H128"/><path d="M110 118 H128"/></g>'+
+      '</g>';
+  };
+
+  if(id=="dog"){
+    var extra='<g fill="#b8895b"><path d="M62 92 C50 92 46 108 52 126 C58 138 68 136 70 122 Z"/><path d="M138 92 C150 92 154 108 148 126 C142 138 132 136 130 122 Z"/></g>'+
+      '<path d="M100 72 C88 72 82 82 84 92 C90 84 110 84 116 92 C118 82 112 72 100 72 Z" fill="#b8895b"/>'+
+      '<ellipse cx="100" cy="150" rx="10" ry="7" fill="#f2dcc9"/>'+
+      '<path d="M150 128 q16 6 18 20" stroke="#b8895b" stroke-width="8" stroke-linecap="round" fill="none"/>'+
+      (sad?'<path d="M150 62 q6 -10 12 0 q-6 10 -12 0 Z" fill="#9fd3ff"/>':'');
+    return bodyBase('#e7c9a8','#f7efe6','#caa37a','#e9c7a8','#6b4a3a',extra);
+  }
+  if(id=="rabbit"){
+    var extra='<g fill="#f2e6da"><ellipse cx="78" cy="44" rx="12" ry="34"/><ellipse cx="122" cy="44" rx="12" ry="34"/></g>'+
+      '<g fill="#f3c7cf"><ellipse cx="78" cy="46" rx="6" ry="24"/><ellipse cx="122" cy="46" rx="6" ry="24"/></g>'+
+      '<g fill="#f7efe8"><ellipse cx="84" cy="154" rx="10" ry="7"/><ellipse cx="116" cy="154" rx="10" ry="7"/></g>'+
+      (sad?'':'<path d="M64 146 q-10 -4 -14 4" stroke="#d8cfc6" stroke-width="3" fill="none" stroke-linecap="round"/>');
+    return bodyBase('#efe4d8','#fffaf5','#efe4d8','#f3c7cf','#d98b9a',extra);
+  }
+  if(id=="hamster"){
+    var extra='<g fill="#f1b36a"><ellipse cx="62" cy="120" rx="10" ry="8"/><ellipse cx="138" cy="120" rx="10" ry="8"/></g>'+
+      '<path d="M100 68 C84 68 74 80 76 96 C86 86 114 86 124 96 C126 80 116 68 100 68 Z" fill="#f1b36a"/>'+
+      '<g fill="#f7efe6"><ellipse cx="86" cy="152" rx="8" ry="6"/><ellipse cx="114" cy="152" rx="8" ry="6"/></g>'+
+      '<path d="M150 140 q10 10 2 18" stroke="#e7caa8" stroke-width="3" fill="none"/>';
+    return bodyBase('#f6d7b0','#fff6ea','#e9c18f','#f5d6c6','#d07a6a',extra);
+  }
+  if(id=="panda"){
+    var extra='<g fill="#3a3a3a"><circle cx="70" cy="70" r="12"/><circle cx="130" cy="70" r="12"/></g>'+
+      '<g fill="#3a3a3a" opacity=".95"><ellipse cx="84" cy="104" rx="12" ry="10"/><ellipse cx="116" cy="104" rx="12" ry="10"/></g>'+
+      '<g fill="#2f2a28"><circle cx="86" cy="104" r="3.8"/><circle cx="114" cy="104" r="3.8"/><circle cx="87.5" cy="102.5" r="1.3" fill="#fff"/><circle cx="115.5" cy="102.5" r="1.3" fill="#fff"/></g>'+
+      '<g fill="#3a3a3a"><ellipse cx="68" cy="140" rx="12" ry="10"/><ellipse cx="132" cy="140" rx="12" ry="10"/></g>';
+    return common+
+      '<g filter="url(#sh)">'+
+      '<g fill="#3a3a3a"><circle cx="68" cy="66" r="14"/><circle cx="132" cy="66" r="14"/></g>'+
+      '<ellipse cx="100" cy="120" rx="54" ry="46" fill="#f3f3f3"/>'+
+      '<ellipse cx="100" cy="134" rx="36" ry="30" fill="#ffffff"/>'+
+      '<circle cx="100" cy="98" r="42" fill="#f3f3f3"/>'+
+      '<ellipse cx="100" cy="112" rx="26" ry="20" fill="#ffffff"/>'+
+      extra+blush+
+      '<path d="M96 112 Q100 116 104 112 Q100 110 96 112 Z" fill="#5b4a46"/>'+
+      mouth+
+      '</g>';
+  }
+  // cat (default)
+  var cextra='<g stroke="#d8b08a" stroke-width="2" fill="none" opacity=".8"><path d="M100 74 L100 86"/><path d="M92 78 L96 86"/><path d="M108 78 L104 86"/></g>'+
+    '<path d="M146 132 q18 -2 24 -16" stroke="#e3c29f" stroke-width="7" stroke-linecap="round" fill="none"/>'+
+    (sad?'<path d="M150 62 q6 -10 12 0 q-6 10 -12 0 Z" fill="#9fd3ff"/>':'');
+  return bodyBase('#f1d7b8','#fbf2e8','#e8c9a6','#f2d7cf','#7a5a4a',cextra);
+}
+
+function petCardSVG(id,selected){
+  var mood="happy";
+  return '<div class="pet-pick'+(selected?' on':'')+'" data-a="pickpet" data-v="'+id+'">'+
+    '<div class="pet-ava">'+petSVG(id,mood)+'</div>'+
+    '<div class="t" style="margin-top:6px">'+esc(petName(id))+'</div>'+
+  '</div>';
+}
 
 /* ============ SKRIN ============ */
 function bar(v,c){return '<div class="bar" style="--c:'+c+'"><i style="width:'+Math.round(v)+'%"></i></div>'}
@@ -146,12 +242,37 @@ return h}
 function rWeek(){var q=seq(),per=S.hrs>=3?3:2,wp=[[],[],[],[],[],[],[]],n=0,i,dn=tt('day'),nw=(new Date().getDay())%7,h='<p class="m">'+tt('ws')+'</p>';
 for(i=0;i<6*per;i++){var d=Math.floor(i/per),k=q[(n++)%q.length],g=0;while(wp[d].indexOf(k)>-1&&g<q.length){k=q[(n++)%q.length];g++}if(wp[d].indexOf(k)<0)wp[d].push(k)}
 dn.forEach(function(x,j){h+='<div class="day"><div class="d'+(j==nw?" now":"")+'">'+x+'</div><div class="card" style="margin:0">'+(wp[j].length?wp[j].map(function(k){return '<span class="tag" style="--c:'+col(k)+'">'+emo(sub(k).n)+" "+esc(sub(k).n)+'</span>'}).join(""):'<span class="m">'+tt('rd')+'</span>')+'</div></div>'});return h}
-function rPet(){petTick();save();var p=S.pet,sad=p.fed<25||p.joy<25,w=p.worn,h='<div class="stage"><div class="pet '+(sad?"sad":"bob")+'">'+stageEmo()+(w?'<span class="gear '+w+'">'+ld('gear').filter(function(g){return g.id==w})[0].e+'</span>':"")+'</div><div class="t" style="margin-top:8px">'+ld('levels')[Math.min(3,Math.floor((lvl()-1)/2))]+' · '+tt('lvl')+' '+lvl()+'</div><div class="m">'+mood()+'</div></div>';
-h+='<h2>'+tt('ful')+'</h2>'+bar(p.fed,"var(--ok)")+'<h2>'+tt('joy')+'</h2>'+bar(p.joy,"#f08a1c")+'<h2>'+tt('fd')+'</h2><div class="shop">';
-ld('foods').forEach(function(f){h+='<div class="card"><div class="e">'+f.e+'</div><div class="t">'+f.n+'</div><button class="g" data-a="food" data-v="'+f.id+'"'+(S.xp<f.c?" disabled":"")+'>'+f.c+' XP</button></div>'});
-h+='</div><h2>'+tt('gr')+'</h2><div class="shop">';
-ld('gear').forEach(function(g){var own=S.pet.own.indexOf(g.id)>-1;h+='<div class="card"><div class="e">'+g.e+'</div><div class="t">'+g.n+'</div>'+(own?'<button class="g" data-a="wear" data-v="'+g.id+'">'+(w==g.id?tt('uwr'):tt('wr'))+'</button>':'<button class="g" data-a="gear" data-v="'+g.id+'"'+(S.xp<g.c?" disabled":"")+'>'+g.c+' XP</button>')+'</div>'});
-return h+'</div><div class="msg">'+tt('pm')+'</div>'}
+
+function petStage(){
+  petTick();save();
+  var p=S.pet, id=petId(), mc=petMoodClass(), w=p.worn;
+  var gear=ld('gear').filter(function(g){return g.id==w})[0];
+  return '<div class="pet-stage">'+
+    '<div class="pet-room">'+
+      '<div class="pet-scene '+mc+'">'+petSVG(id,mc)+'</div>'+
+      (w?'<div class="pet-worn pet-worn-'+esc(w)+'" aria-label="'+esc(gear?gear.n:w)+'">'+(gear?gear.e:"")+'</div>':'')+
+    '</div>'+
+    '<div class="pet-name">'+esc(petName(id))+' <span class="m">· '+tt('lvl')+' '+lvl()+'</span></div>'+
+    '<div class="m" style="margin-top:4px">'+mood()+'</div>'+
+  '</div>';
+}
+
+function rPet(){
+  var p=S.pet, w=p.worn, h=petStage();
+  h+='<h2>'+tt('ful')+'</h2>'+bar(p.fed,"var(--ok)")+'<h2>'+tt('joy')+'</h2>'+bar(p.joy,"#f08a1c")+
+    '<div class="row" style="margin-top:14px;gap:8px"><button class="g" data-a="petpick" style="flex:1">'+tt('ch_pet')+'</button></div>';
+  if(ui.pickPet){
+    h+='<div class="card" style="margin-top:10px"><div class="t" style="margin-bottom:8px">'+tt('pet_t')+'</div><div class="pet-pick-grid">';
+    CFG.pets.forEach(function(pp){h+=petCardSVG(pp.id, petId()==pp.id);});
+    h+='</div></div>';
+  }
+  h+='<h2>'+tt('fd')+'</h2><div class="shop">';
+  ld('foods').forEach(function(f){h+='<div class="card"><div class="e">'+f.e+'</div><div class="t">'+f.n+'</div><button class="g" data-a="food" data-v="'+f.id+'"'+(S.xp<f.c?" disabled":"")+'>'+f.c+' XP</button></div>'});
+  h+='</div><h2>'+tt('gr')+'</h2><div class="shop">';
+  ld('gear').forEach(function(g){var own=S.pet.own.indexOf(g.id)>-1;h+='<div class="card"><div class="e">'+g.e+'</div><div class="t">'+g.n+'</div>'+(own?'<button class="g" data-a="wear" data-v="'+g.id+'">'+(w==g.id?tt('uwr'):tt('wr'))+'</button>':'<button class="g" data-a="gear" data-v="'+g.id+'"'+(S.xp<g.c?" disabled":"")+'>'+g.c+' XP</button>')+'</div>'});
+  return h+'</div><div class="msg">'+tt('pm')+'</div>';
+}
+
 function rProg(){var h='<div class="stats"><div class="card"><b>'+streak()+' 🔥</b><span class="m">'+tt('str')+'</span></div><div class="card"><b>'+weekHrs()+'</b><span class="m">'+tt('wk')+'</span></div><div class="card"><b>Lv '+lvl()+'</b><span class="m">'+S.totalXp+' XP</span></div></div><h2>'+tt('sh')+'</h2>';
 S.subs.forEach(function(s){var op=ui.open==s.k;h+='<div class="card" style="--c:'+col(s.k)+'"><button class="row" data-a="open" data-v="'+s.k+'" style="width:100%;background:none;border:0;color:var(--ink);padding:0;text-align:left"><div style="flex:1"><div class="t">'+emo(s.n)+" "+esc(s.n)+'</div>'+bar(pct(s.k),col(s.k))+'<div class="m" style="margin-top:4px">'+Math.round(S.subjMin[s.k]||0)+' '+tt('mns')+'</div></div><b>'+pct(s.k)+'%</b></button>';
 if(op){S.topics[s.k].forEach(function(t,j){h+='<button class="tp" data-a="topic" data-k="'+s.k+'" data-j="'+j+'"><span>'+esc(t[0])+'</span><span class="st s'+t[1]+'">'+tt('stn')[t[1]]+'</span></button>'});
@@ -169,7 +290,7 @@ return '<div class="top"><h1>'+tb[ui.tab]+'</h1><div style="display:flex;gap:6px
 /* ============ ONBOARDING ============ */
 function pre(){var o=ui.ob;return o.type=="r"?ld('presets').r:(o.lvl<=3?ld('presets').l:ld('presets').u)}
 function has(n){return ui.ob.subs.some(function(s){return s.n==n})}
-function chip(t,on,a,v){return '<button class="oc'+(on?" on":"")+'" data-a="'+a+'" data-v="'+esc(v)+'">'+esc(t)+'</button>'}
+function chip(t,on,a,v){return '<button class="oc'+(on?" on":"")+'" data-a="'+a+'" data-v="'+esc(String(v))+'">'+esc(t)+'</button>'}
 
 /* ===== SPLASH SCREEN & ONBOARDING ===== */
 function rSplash(){
@@ -188,25 +309,27 @@ function rOb(){
   var o=ui.ob,s=o.st,i;
   if(s == -1) return rSplash();
   var l_btn='<button class="oc" style="padding:4px 10px;font-size:12px;position:absolute;right:18px;top:22px;z-index:2" data-a="lang">'+(ui.lang=="ms"?"🇲🇾 BM":"🇬🇧 EN")+'</button>';
-  var h='<div class="obin" style="position:relative">'+l_btn+'<div class="dots">';for(i=0;i<5;i++)h+='<i'+(i<=s?' class="on"':"")+'></i>';h+='</div>';
+  var h='<div class="obin" style="position:relative">'+l_btn+'<div class="dots">';for(i=0;i<6;i++)h+='<i'+(i<=s?' class="on"':"")+'></i>';h+='</div>';
   if(s==0)h+='<h2>'+tt('ob_w')+'</h2><div class="m">'+tt('ob_sub')+'</div><div class="phr"><button class="av" data-a="pic" aria-label="'+tt('p_alt')+'">'+(o.photo?'<img src="'+o.photo+'" alt="">':"📷")+'</button><div class="m">'+tt('p_alt')+'</div></div><label class="m" for="nm">'+tt('nm')+'</label><input id="nm" class="in" maxlength="24" placeholder="'+tt('nm_p')+'" value="'+esc(o.name)+'"><label class="m">'+tt('ty')+'</label><div class="cw">'+chip(tt('ty_r'),o.type=="r","ty","r")+chip(tt('ty_m'),o.type=="m","ty","m")+'</div>';
   else if(s==1){var r=o.type=="r";h+='<h2>'+(r?tt('l_r'):tt('l_m'))+'</h2><div class="cw">';for(i=1;i<=(r?6:5);i++)h+=chip((r?tt('lv_r'):tt('lv_m'))+i,o.lvl==i,"lv",i);h+='</div>'}
   else if(s==2){var pr=pre();h+='<h2>'+tt('sb_t')+'</h2><div class="m">'+tt('sb_s')+'</div><div class="cw">';pr.forEach(function(n){h+=chip(n,has(n),"sub",n)});o.subs.forEach(function(x){if(pr.indexOf(x.n)<0)h+=chip(x.n,true,"sub",x.n)});h+='</div><div class="add"><input id="ns" class="in" maxlength="30" placeholder="'+tt('sb_p')+'"><button class="g" data-a="addsub">'+tt('add')+'</button></div>'}
   else if(s==3){h+='<h2>'+tt('lv_t')+'</h2><div class="m">'+tt('lv_s')+'</div>';o.subs.forEach(function(x,j){h+='<div class="card" style="margin:0"><div class="t">'+emo(x.n)+" "+esc(x.n)+'</div><div class="cw" style="margin-top:6px">'+[tt('lw'),tt('la'),tt('ls')].map(function(t,q){return '<button class="oc'+(x.l==q?" on":"")+'" data-a="lvl" data-i="'+j+'" data-v="'+q+'">'+t+'</button>'}).join("")+'</div></div>'});h+='<label class="m">'+tt('hr_q')+'</label><div class="cw">'+[1,2,3,4].map(function(q){return chip(q+" "+tt('hr'),o.hrs==q,"hr",q)}).join("")+'</div>'}
-  else h+='<h2>'+tt('ex_t')+'</h2><div class="cw">'+ld('exams')[o.type].map(function(t){return chip(t,o.ex==t,"ex",t)}).join("")+'</div><label class="m" for="dt">'+tt('dt')+'</label><input id="dt" type="date" class="in" value="'+o.date+'"><div class="m">'+tt('dt_s')+'</div>';
-  return h+'<div class="obf">'+(s>0?'<button class="g" data-a="back">'+tt('bk')+'</button>':"")+'<button class="p" data-a="next">'+(s==4?tt('gn'):tt('nx'))+'</button></div></div>'}
+  else if(s==4){h+='<h2>'+tt('ex_t')+'</h2><div class="cw">'+ld('exams')[o.type].map(function(t){return chip(t,o.ex==t,"ex",t)}).join("")+'</div><label class="m" for="dt">'+tt('dt')+'</label><input id="dt" type="date" class="in" value="'+o.date+'"><div class="m">'+tt('dt_s')+'</div>'}
+  else {h+='<h2>'+tt('pet_t')+'</h2><div class="m">'+tt('pet_s')+'</div><div class="pet-pick-grid" style="margin-top:10px">';CFG.pets.forEach(function(pp){h+=petCardSVG(pp.id,o.pet==pp.id)});h+='</div>';}
+  return h+'<div class="obf">'+(s>0?'<button class="g" data-a="back">'+tt('bk')+'</button>':"")+'<button class="p" data-a="next">'+(s==5?tt('gn'):tt('nx'))+'</button></div></div>'}
 function keep(){var o=ui.ob;if($("nm"))o.name=$("nm").value;if($("dt"))o.date=$("dt").value}
 function nextOb(){var o=ui.ob,s=o.st;
 if(s==0&&(!o.name.trim()||!o.type))return pop(tt('e_n'));
 if(s==1&&!o.lvl)return pop(tt('e_l'));
 if(s==2&&!o.subs.length)return pop(tt('e_s'));
-if(s==4){if(!o.date||!o.ex)return pop(tt('e_x'));return finOb()}
+if(s==4){if(!o.date||!o.ex)return pop(tt('e_x')); o.st++; render(); return}
+if(s==5){if(!o.pet)return pop(tt('e_pet')); return finOb()}
 o.st++;if(o.st==2&&!o.pre){o.pre=1;ld('core').forEach(function(n){if(!has(n))o.subs.push({n:n,l:1})})}
 if(o.st==4){if(!o.ex)o.ex=o.type=="m"&&o.lvl==5?"SPM":(o.type=="r"?ld('exams').r[0]:ld('exams').m[1]);if(!o.date)o.date=dk(new Date(Date.now()+60*864e5))}render()}
 function finOb(){var o=ui.ob,tp={},n=CFG.topicCount[o.type];
 S={name:o.name.trim(),type:o.type,lvl:o.lvl,hrs:o.hrs,ex:o.ex,date:o.date,photo:o.photo,xp:0,totalXp:0,log:{},subjMin:{},today:null,
 subs:o.subs.map(function(s,i){var k="k"+i;tp[k]=[];for(var j=1;j<=n;j++)tp[k].push([tt('ch')+j,0,0]);return {n:s.n,l:s.l,k:k}}),topics:tp,
-pet:{fed:80,joy:80,t:Date.now(),own:[],worn:""}};
+pet:{id:o.pet||"cat",fed:80,joy:80,t:Date.now(),own:[],worn:""}};
 ui.tab="home";save();render();pop(tt('d_gn'))}
 
 /* ============ EVENT ============ */
@@ -219,9 +342,10 @@ if(!S){keep();
  else if(a=="sub"){var x=-1;o.subs.forEach(function(s,j){if(s.n==v)x=j});if(x>-1)o.subs.splice(x,1);else o.subs.push({n:v,l:1})}
  else if(a=="addsub"){var t=$("ns").value.trim();if(t&&!has(t))o.subs.push({n:t,l:1})}
  else if(a=="lvl")o.subs[+b.dataset.i].l=+v;else if(a=="hr")o.hrs=+v;else if(a=="ex")o.ex=v;
+ else if(a=="pickpet")o.pet=v;
  else if(a=="pic"){$("pf").click();return}else if(a=="back")o.st--;else if(a=="next"){nextOb();return}
  render();return}
-if(a=="tab"){ui.tab=v}
+if(a=="tab"){ui.tab=v;ui.pickPet=false}
 else if(a=="pic"){$("pf").click();return}
 else if(a=="start"){startTm(+b.dataset.i);return}
 else if(a=="tick"){var tk=S.today.tasks[+b.dataset.i];tk.done=1;addXp(5);save();pop(tt('ptk'))}
@@ -231,10 +355,12 @@ else if(a=="ask"){finish(v);return}
 else if(a=="food"){var f=ld('foods').filter(function(x){return x.id==v})[0];if(S.xp>=f.c){S.xp-=f.c;petTick();S.pet.fed=Math.min(100,S.pet.fed+f.fed);S.pet.joy=Math.min(100,S.pet.joy+f.joy);save();pop(tt('py')+f.e)}}
 else if(a=="gear"){var g=ld('gear').filter(function(x){return x.id==v})[0];if(S.xp>=g.c){S.xp-=g.c;S.pet.own.push(v);S.pet.worn=v;save();pop(tt('pw')+g.n+" "+g.e)}}
 else if(a=="wear"){S.pet.worn=S.pet.worn==v?"":v;save()}
+else if(a=="petpick"){ui.pickPet=!ui.pickPet}
+else if(a=="pickpet"){S.pet.id=v;save();ui.pickPet=false}
 else if(a=="open"){ui.open=ui.open==v?null:v}
 else if(a=="topic"){var q=S.topics[b.dataset.k][+b.dataset.j];q[1]=(q[1]+1)%3;if(q[1]==2)q[2]=Date.now();save()}
-else if(a=="addtopic"){var i=b.previousElementSibling,n=i.value.trim();if(n){S.topics[v].push([n,0,0]);save()}}
-else if(a=="reset"){if(confirm(tt('cr'))){try{localStorage.removeItem(CFG.key)}catch{/* ignore */}S=null;ui.ob={st:-1,name:"",type:"",lvl:0,subs:[],hrs:2,ex:"",date:"",pre:0,photo:""}}}
+else if(a=="addtopic"){var inp=b.previousElementSibling,nm=inp.value.trim();if(nm){S.topics[v].push([nm,0,0]);save()}}
+else if(a=="reset"){if(confirm(tt('cr'))){try{localStorage.removeItem(CFG.key)}catch{/* ignore */}S=null;ui.ob={st:-1,name:"",type:"",lvl:0,subs:[],hrs:2,ex:"",date:"",pre:0,photo:"",pet:"cat"};ui.pickPet=false}} 
 render()});
 document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="ns"){e.preventDefault();document.querySelector('[data-a="addsub"]').click()}});
 
